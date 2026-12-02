@@ -24,7 +24,8 @@ assert len(names) == len(chapters)
 seen = set()
 with ZipFile(ARCHIVE) as archive:
     toc = f'{NAME}/{NAME}.toc'
-    assert sorted(archive.namelist()) == sorted([toc, f'{NAME}/Guides.lua'])
+    assert sorted(archive.namelist()) == sorted([toc, f'{NAME}/Guides.lua', f'{NAME}/Finish.lua'])
+    assert archive.read(f'{NAME}/Finish.lua') == Path(f'addon/{NAME}/Finish.lua').read_bytes()
     assert archive.read(toc) == Path('addon', toc).read_bytes()
     lua = archive.read(f'{NAME}/Guides.lua').decode()
     guides = re.findall(r'RXPGuides\.RegisterGuide\(\[\[\n(.*?)\n\]\]\)', lua, re.S)
@@ -37,7 +38,9 @@ with ZipFile(ARCHIVE) as archive:
         if branch:
             assert next(c for c in chapters if c['id'] == branch)['next'] == chapter['next']
         targets = [names[chapter[k]] for k in ('next', 'party') if k in chapter]
-        assert re.findall(r'\.clicknext .*?\\(.*?) >>', guide) == targets
+        links = re.findall(r'\.clicknext .*?\\(.*?) >> (.*?)\n', guide)
+        assert [name for name, text in links if text.startswith('Continue')] == targets
+        assert all(name == names[chapter['next']] for name, text in links if text.startswith('Leave'))
         assert steps.pop().startswith('    #label finished')
         if targets:
             steps.pop()

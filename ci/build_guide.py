@@ -15,6 +15,12 @@ def quest_lines(action, route):
     if verb == "accept":
         yield f".isQuestAvailable {quest_id}"
         yield f".isNotOnQuest {quest_id}"
+        for other in quest.get("exclusive", []):
+            yield f".isNotOnQuest {other}"
+            yield f".isQuestAvailable {other}"
+        if "leadsTo" in quest:
+            yield f".isNotOnQuest {quest['leadsTo']}"
+            yield f".isQuestAvailable {quest['leadsTo']}"
         for prerequisite in quest.get("all", []):
             yield f".isQuestTurnedIn {prerequisite}"
         if quest.get("any"):
@@ -29,6 +35,7 @@ def quest_lines(action, route):
 
 def payload(route):
     names = {chapter["id"]: chapter["name"] for chapter in route["chapters"]}
+    party_ids = {c["party"] for c in route["chapters"] if "party" in c}
     guides = []
     for chapter in route["chapters"]:
         lines = ["#forever", "<< Alliance Warrior", "#version 1",
@@ -37,6 +44,11 @@ def payload(route):
             lines.extend(["step", f"    #label {step['id']}",
                           "    .xp 60,1,finished",
                           f"    >>[{step['id']}] {step['text']}"])
+            if chapter["id"] in party_ids:
+                rejoin = names[chapter["next"]]
+                lines.append(f"    .clicknext {GROUP}\\{rejoin} >> Leave party route for {rejoin}")
+            if "onlyIn" in step:
+                lines.append(f"    .zoneskip {step['onlyIn']},1")
             if "skipAfter" in step:
                 lines.append(f"    .isQuestAvailable {step['skipAfter']}")
             if "at" in step:
@@ -62,9 +74,10 @@ def payload(route):
 
 def build():
     guide = payload(json.loads(ROUTE.read_text())).encode()
-    toc = Path(f"addon/{NAME}/{NAME}.toc").read_bytes()
+    source = Path("addon", NAME)
+    files = [(p.name, p.read_bytes()) for p in sorted(source.iterdir())]
     with ZipFile(ARCHIVE, "w") as archive:
-        for name, content in [(f"{NAME}.toc", toc), ("Guides.lua", guide)]:
+        for name, content in [*files, ("Guides.lua", guide)]:
             entry = ZipInfo(f"{NAME}/{name}")
             archive.writestr(entry, content, compress_type=ZIP_DEFLATED)
 
