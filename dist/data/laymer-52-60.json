@@ -66,10 +66,10 @@
     "6021": {"name": "Zaeldarr the Outcast", "level": 50, "faction": "Both"}
   },
   "bands": [
-    {"level": 52, "end": 54, "fallback": "Diseased Black Bears southwest of Felstone.", "comparison": "Alcaz and Maraudon require extra travel from Ironforge. No dungeon departure this morning."},
-    {"level": 54, "end": 56, "fallback": "Wolves and grizzlies on the open farm approaches.", "comparison": "BRD Detention Block ends at Gerstahn and eligible cells."},
-    {"level": 56, "end": 58, "fallback": "Switch between hounds, bats and carrion worms.", "comparison": "Count travel to Mount Hyjal and Blackmaw Hold before leaving the Eastern Kingdoms."},
-    {"level": 58, "end": 60, "fallback": "Diseased Flayers near 57,32.", "comparison": "Use Stratholme with a ready party. Compare Shaper’s Terrace when already staged in Un’Goro."}
+    {"level": 52, "end": 54, "fallback": "Diseased Black Bears southwest of Felstone.", "comparison": "Alcaz and Maraudon require extra travel from Ironforge. No dungeon departure this morning.", "budget": {"kills": 9723, "quests": 0, "inside": 40, "travel": 7, "note": "Alcaz repeat timings are lower bounds from the recorded clear. Add the trip from your location."}},
+    {"level": 54, "end": 56, "fallback": "Wolves and grizzlies on the open farm approaches.", "comparison": "BRD Detention Block ends at Gerstahn and eligible cells.", "budget": {"kills": 13000, "quests": 10000, "inside": 35, "travel": 15, "note": "BRD example assumes 23,000 first-clear XP in 50 minutes before recruitment."}},
+    {"level": 56, "end": 58, "fallback": "Switch between hounds, bats and carrion worms.", "comparison": "Count travel to Mount Hyjal and Blackmaw Hold before leaving the Eastern Kingdoms.", "budget": {"kills": 13000, "quests": 10000, "inside": 35, "travel": 15, "note": "BRD timings carry forward as a comparison until a comparable wing is logged."}},
+    {"level": 58, "end": 60, "fallback": "Diseased Flayers near 57,32.", "comparison": "Use Stratholme with a ready party. Compare Shaper’s Terrace when already staged in Un’Goro.", "budget": {"kills": 17000, "quests": 6000, "inside": 40, "travel": 15, "note": "Smoke shop estimates are provisional until measured door to door."}}
   ],
   "chapters": [
     {

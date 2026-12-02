@@ -383,6 +383,19 @@
     const latest = runs.reduce((last, run) => !last || run.endAt > last.endAt ? run : last, null);
     return {profile, profileAt, latest, count: morning.length, pace: ms ? gain * 3600000 / ms : null};
   }
+  function guideContext(seed) {
+    const {profile, profileAt, runs} = read();
+    const recorded = localStorage.getItem(KEY) !== null;
+    const observed = !recorded || (profileAt && profileAt < Date.parse(seed.at) && profile.level <= seed.level)
+      ? seed : profile;
+    const level = observed.level;
+    const comparable = runs.filter(r => r.start?.level >= 52 && Math.abs(r.start.level-level) <= 2 &&
+      r.mode !== 'Dungeon' && inMorning(r.startAt) && r.ms > 0);
+    const time = comparable.reduce((t,r) => t+r.ms,0);
+    const gain = comparable.reduce((t,r) => t+r.gain,0);
+    return {level, xp: observed.xp, seeded: observed === seed, remaining: cumulative[14]-total(observed),
+      toLevel: end => Math.max(0,cumulative[end-46]-total(observed)), pace: time && gain ? gain*3600000/time : seed.pace};
+  }
   function fieldReport(runs) {
     if(!runs.length)return '';
     const morning=runs.filter(r=>inMorning(r.startAt));
@@ -436,5 +449,5 @@
     ({manual,start,import:importAddon,active:activeDialog,discard:confirmDiscard,delete:()=>confirmDelete(b.dataset.id),detail:()=>details(b.dataset.id),close,export:csv}[action])?.();
   });
   setInterval(()=>{document.querySelectorAll('[data-timer]').forEach(n=>{n.textContent=timerText(Number(n.dataset.timer));});},1000);
-  window.Tracker={render,start,edit,activeDialog,summary,manual,importAddon,preferredRoute,promptContext};
+  window.Tracker={render,start,edit,activeDialog,summary,manual,importAddon,preferredRoute,promptContext,guideContext};
 })();
