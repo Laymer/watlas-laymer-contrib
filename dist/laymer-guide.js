@@ -42,6 +42,8 @@
     }
     const steps = chapter.steps.filter(s => {
       if (s.id === 'flight' && (location !== 'Ironforge' || credited.has(s.skipAfter))) return false;
+      const q = route.quests[s.action?.[1]];
+      if (q?.exclusive?.some(id => credited.has(id)) || credited.has(q?.leadsTo)) return false;
       return s.action?.[0] === 'xp' || !credited.has(s.action?.[1]);
     });
     if (!steps.length) {

@@ -15,6 +15,12 @@ def quest_lines(action, route):
     if verb == "accept":
         yield f".isQuestAvailable {quest_id}"
         yield f".isNotOnQuest {quest_id}"
+        for other in quest.get("exclusive", []):
+            yield f".isNotOnQuest {other}"
+            yield f".isQuestAvailable {other}"
+        if "leadsTo" in quest:
+            yield f".isNotOnQuest {quest['leadsTo']}"
+            yield f".isQuestAvailable {quest['leadsTo']}"
         for prerequisite in quest.get("all", []):
             yield f".isQuestTurnedIn {prerequisite}"
         if quest.get("any"):
