@@ -1,0 +1,67 @@
+const assert = require('node:assert/strict');
+
+module.exports = async function verifyGuide(page, root) {
+  const journal = 'warrior-atlas:laymer-migii:journal:v1';
+  const dashboard = 'warrior-atlas:laymer:dashboard:v1';
+  const url = root + '#routes/laymer-52-60';
+  const step = page.locator('[data-position]');
+  const stored = key => page.evaluate(k => localStorage.getItem(k),key);
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(root+'#routes');
+  await page.getByText('Open WAtlas Laymer 52–60').click();
+  assert.equal(page.url(),url);
+  for (const width of [1280,320]) {
+    await page.setViewportSize({width,height:720});
+    await page.waitForSelector('[data-done]');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+    assert.equal(await step.inputValue(),'flight');
+  }
+  await page.locator('[data-location]').selectOption('Chillwind Camp');
+  assert.equal(await step.inputValue(),'accept-5216');
+  await page.locator('[data-done]').click();
+  await page.reload();
+  assert.equal(await step.inputValue(),'complete-5216-1');
+  await page.locator('[data-undo]').click();
+  assert.equal(await step.inputValue(),'accept-5216');
+  assert.equal(await stored(journal),null);
+  await page.locator('[name=ids]').fill('5217 5022');
+  await page.locator('[data-credits] button').click();
+  assert.equal(await step.inputValue(),'accept-5219');
+  assert.equal((await page.request.get(root+'assets/WAtlasLaymer5260.zip')).status(),200);
+  const old = {profile:{level:46,xp:99484},profileAt:Date.UTC(2026,10,26),runs:[],active:null};
+  await page.evaluate(([k,v])=>localStorage.setItem(k,v),[journal,JSON.stringify(old)]);
+  await page.reload();
+  await page.locator('[data-edit]').click();
+  assert.equal(await page.locator('[name=nowLevel]').inputValue(),'52');
+  await page.keyboard.press('Escape');
+  assert.equal(await stored(journal),JSON.stringify(old));
+  const recent = {...old,profile:{level:54,xp:10000},profileAt:Date.UTC(2026,11,3),active:{id:'live',startAt:Date.now()}};
+  await page.evaluate(([k,v])=>localStorage.setItem(k,v),[journal,JSON.stringify(recent)]);
+  await page.reload();
+  await page.locator('[data-target=detention]').click();
+  await page.locator('[data-done]').click();
+  await page.reload();
+  assert.equal(await step.inputValue(),'accept-4286');
+  await page.locator('[data-target=hunts]').click();
+  assert.equal(await step.inputValue(),'accept-5542');
+  assert.equal(await stored(journal),JSON.stringify(recent));
+  await page.getByText('Elapsed time and dungeon decision').click();
+  assert.match(await page.locator('output').innerText(),/05:05/);
+  const data = JSON.parse(await stored(dashboard));
+  data.route = 'dunemaul';
+  recent.profile.level = 59;
+  await page.evaluate(([j,d,s,p])=>{
+    localStorage.setItem(j,JSON.stringify(s));localStorage.setItem(d,JSON.stringify(p));
+  },[journal,dashboard,recent,data]);
+  await page.reload();
+  await page.locator('[data-chapter]').selectOption('northpass');
+  assert.equal(await step.inputValue(),'northpass-loop');
+  assert.equal(await page.locator('[data-done]').isDisabled(),true);
+  await page.reload();
+  await page.locator('[data-edit]').click();
+  await page.locator('[name=nowLevel]').selectOption('60');
+  await page.getByRole('button',{name:'Save progress'}).click();
+  await page.getByRole('heading',{name:'Level 60 reached'}).waitFor();
+  assert.deepEqual(JSON.parse(await stored(journal)).active,recent.active);
+  assert.equal(JSON.parse(await stored(dashboard)).route,'dunemaul');
+};

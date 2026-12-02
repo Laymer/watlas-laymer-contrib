@@ -168,15 +168,15 @@
     if(s.runs.some(existing=>existing.startAt<r.endAt && existing.endAt>r.startAt)||(s.active && s.active.startAt<r.endAt))
       throw new Error('That time overlaps another session. Check your log and any running timer.');
   }
-  function edit() {
+  function edit(pointOverride) {
     const state = read();
-    modal('Update character progress', formShell(tip('Copy your current level and XP from the in-game experience bar.')+snapshotFields('now','Current progress',state.profile,true)+'<div class="tk-row">'+wallet('wallet','Current wallet',state.profile.copper)+weapon(state.profile.weapon)+'</div>'+tip('Gold uses four decimals. For example, 12g 34s 56c is 12.3456.'),'Save progress'));
+    modal('Update character progress', formShell(tip('Copy your current level and XP from the in-game experience bar.')+snapshotFields('now','Current progress',pointOverride?.level ? pointOverride : state.profile,true)+'<div class="tk-row">'+wallet('wallet','Current wallet',state.profile.copper)+weapon(state.profile.weapon)+'</div>'+tip('Gold uses four decimals. For example, 12g 34s 56c is 12.3456.'),'Save progress'));
     bindForm(async form => {
       const point = getPoint(form,'now',true);
       await change(s => { s.profile = {...point,...loadout(form,'wallet')}; s.profileAt=Date.now(); });
     });
   }
-  function start() {
+  function start(pointOverride, routeOverride) {
     const state = read();
     if (state.active) return activeDialog();
     if (state.profile.level >= 60) {
@@ -184,7 +184,7 @@
       return;
     }
     const text = tip('Start the clock before you travel or look for a group. If you leave opening XP blank, you can enter the session XP from your addon when you finish.');
-    modal('Start a session', formShell(text+contextFields()+snapshotFields('start','Starting progress',state.profile,true)+'<details class="tk-optional-fields"><summary>Opening wallet &amp; weapon <span>optional</span></summary><div class="tk-extra-grid">'+wallet('openingGold','Opening wallet',state.profile.copper)+weapon(state.profile.weapon)+'</div></details>', 'Start timer'));
+    modal('Start a session', formShell(text+contextFields(routeOverride)+snapshotFields('start','Starting progress',pointOverride?.level ? pointOverride : state.profile,true)+'<details class="tk-optional-fields"><summary>Opening wallet &amp; weapon <span>optional</span></summary><div class="tk-extra-grid">'+wallet('openingGold','Opening wallet',state.profile.copper)+weapon(state.profile.weapon)+'</div></details>', 'Start timer'));
     bindForm(async form => {
       const point = getPoint(form,'start',true);
       if (point.level === 60) throw new Error('Choose a starting level below 60.');
@@ -383,6 +383,19 @@
     const latest = runs.reduce((last, run) => !last || run.endAt > last.endAt ? run : last, null);
     return {profile, profileAt, latest, count: morning.length, pace: ms ? gain * 3600000 / ms : null};
   }
+  function guideContext(seed) {
+    const {profile, profileAt, runs} = read();
+    const recorded = localStorage.getItem(KEY) !== null;
+    const observed = !recorded || (profileAt && profileAt < Date.parse(seed.at) && profile.level <= seed.level)
+      ? seed : profile;
+    const level = observed.level;
+    const comparable = runs.filter(r => r.start?.level >= 52 && Math.abs(r.start.level-level) <= 2 &&
+      r.mode !== 'Dungeon' && inMorning(r.startAt) && r.ms > 0);
+    const time = comparable.reduce((t,r) => t+r.ms,0);
+    const gain = comparable.reduce((t,r) => t+r.gain,0);
+    return {level, xp: observed.xp, seeded: observed === seed, remaining: cumulative[14]-total(observed),
+      toLevel: end => Math.max(0,cumulative[end-46]-total(observed)), pace: time && gain ? gain*3600000/time : seed.pace};
+  }
   function fieldReport(runs) {
     if(!runs.length)return '';
     const morning=runs.filter(r=>inMorning(r.startAt));
@@ -436,5 +449,5 @@
     ({manual,start,import:importAddon,active:activeDialog,discard:confirmDiscard,delete:()=>confirmDelete(b.dataset.id),detail:()=>details(b.dataset.id),close,export:csv}[action])?.();
   });
   setInterval(()=>{document.querySelectorAll('[data-timer]').forEach(n=>{n.textContent=timerText(Number(n.dataset.timer));});},1000);
-  window.Tracker={render,start,edit,activeDialog,summary,manual,importAddon,preferredRoute,promptContext};
+  window.Tracker={render,start,edit,activeDialog,summary,manual,importAddon,preferredRoute,promptContext,guideContext};
 })();

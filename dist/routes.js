@@ -240,7 +240,7 @@
 
   function render(host) {
     host.innerHTML = `<section class="routes-view">
-      <header class="routes-heading"><h1>Route planner</h1><p>Find your next quest circuit, solo grind or dungeon from level 46 to 60.</p></header>
+      <header class="routes-heading"><h1>Route planner</h1><p>Find your next quest circuit, solo grind or dungeon from level 46 to 60.</p><a href="#routes/laymer-52-60">Open WAtlas Laymer 52–60</a></header>
       <div class="routes-filters"><div class="routes-type-filter" role="group" aria-label="Route type">${types.map(type => `<button type="button" data-route-type="${type}" aria-pressed="${filters.type === type}">${type === 'All' ? 'All routes' : type === 'Dungeon' ? 'Dungeons' : type}</button>`).join('')}</div>
       <div class="routes-level-controls"><button type="button" class="routes-mylevel" data-my-level>My level · ${window.Atlas?.getLevel?.() ?? 46}</button><label class="routes-level"><span>Level</span> <select aria-label="Filter by level"><option value="all">All levels</option>${levelOptions()}</select></label></div></div>
       <div class="routes-matches" aria-live="polite"></div><div class="routes-deck"></div>

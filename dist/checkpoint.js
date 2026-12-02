@@ -42,7 +42,7 @@
         <div class="checkpoint-actions"><button class="act primary" type="button" data-done>Done</button>${undoButton}
         <a href="#grinding">Grinding tips</a>${route ? `<button class="act" data-home-route="${route.id}">Route details</button>` : ''}</div>`;
     }
-    host.innerHTML = `<article class="checkpoint">${content}</article>`;
+    host.innerHTML = `<article class="checkpoint">${content}<p><a href="#routes/laymer-52-60">Continue WAtlas Laymer 52–60</a></p></article>`;
     const update = (value, focusSelector) => {
       if (!save({checkpoint: value})) return;
       render(host, read, save);

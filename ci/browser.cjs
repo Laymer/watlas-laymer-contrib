@@ -131,6 +131,7 @@ async function verify(page, root) {
     await verifyTheme(page, process.argv[2]);
     await verify(page, process.argv[2]);
     await require("./daily-prompt.cjs")(page, process.argv[2]);
+    await require("./laymer-guide.cjs")(page, process.argv[2]);
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
