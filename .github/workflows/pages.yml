@@ -18,6 +18,7 @@ jobs:
           node-version: 24
       - name: Check release files and addon archive
         run: |
+          python ci/build_guide.py
           python ci/check_release.py
           for file in dist/*.js; do node --check "$file"; done
       - name: Verify the Pages project path in Chromium
