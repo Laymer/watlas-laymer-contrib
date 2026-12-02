@@ -4,3 +4,4 @@
 ## Dependencies: RXPGuides
 ## Version: 1.0.0
 Guides.lua
+Finish.lua

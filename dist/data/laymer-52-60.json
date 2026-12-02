@@ -1,8 +1,12 @@
 {
   "id": "laymer-52-60",
-  "seed": {"at": "2026-12-02T17:26:42Z", "level": 52, "xp": null, "rested": null, "location": "Ironforge", "locationEvidence": "Inferred from hearth, recorded bind and town time before logout.", "completed": [5092, 5215], "flightSeconds": 294, "pace": 22932, "gear": "Hammer of the Northern Wind and Wall of the Dead, 0/10/33 Protection.", "source": "Blizzard Armory and local Forever client, 2 December. The cached Felstone objective does not establish acceptance."},
+  "seed": {"at": "2026-12-02T17:26:42Z", "level": 52, "xp": null, "rested": null, "location": "Ironforge", "locationEvidence": "Inferred from hearth, recorded bind and town time before logout.", "completed": [5092, 5215], "flightSeconds": 294, "pace": 22932, "gear": "Hammer of the Northern Wind and Wall of the Dead, 0/10/33 Protection.", "source": "Blizzard Armory and local Forever client, 2 December. The cached Felstone objective does not establish acceptance.", "mountEstimate": "Brown Horse, estimated +60% ground speed.", "timing": "The last two complete levels took 8.92 and 4.22 hours /played. The disrupted session implies about 130 hours if repeated.", "professions": "Mining 260, Blacksmithing 300, First Aid 150. Defer trainer and shopping trips during the opening hour."},
   "research": ["Installed Forever QuestieDB with Alliance corrections. Where an objective count conflicts, follow the live quest tracker. Classic inherited data can differ from Forever.", "The installed database assigns the Alliance final reward to #5237 and calls the #5214 shop owner Ezra Grimm.", "Two complete levels imply 40–89 hours from fresh 52. The disrupted 83-minute session yielded 15,815 XP with three deaths.", "Alcaz at 50 yielded 9,723 kill XP in 39m54s of combat, about 47 minutes observed. Its budget is 25.4 minutes including travel. Maraudon at 48 yielded 29,658 XP in about 115 minutes inside. Neither merits a special opening trip."],
   "session": ["05:00–05:08 • Start the clock, check the bar and log, fly to Chillwind and take the first unfinished bottle.", "05:08–05:30 • Skirt Andorhal. Pull Bilemaw, use the cauldron and accept the return.", "05:30–05:45 • Visit Janice and the parcel. If camped, work bears and revisit once. Save the exact unfinished step.", "05:45–06:00 • Return to MacDonnell and take Dalson’s Tears. Stop at Chillwind. Use Southshore inn only if time covers arrival. Keep the Ironforge bind."],
+  "estimates": {
+    "note": "Planning ranges in elapsed minutes. Riding, combat and recovery vary with PvP. Grind exits use the actual XP deficit.",
+    "flight": [4.9, 8], "accept": [1, 5], "complete": [8, 30], "turnin": [2, 12], "travel": [3, 10], "gerstahn": [20, 40]
+  },
   "places": {
     "Gryth": ["Ironforge", 55.5, 47.74],
     "MacDonnell": ["Western Plaguelands", 42.97, 84.5],
@@ -78,7 +82,7 @@
       "level": 52,
       "next": "writhing",
       "steps": [
-        {"id": "flight", "text": "Start the elapsed timer, read the XP bar and rested pool, then fly with Gryth Thurden to Chillwind. Skip the flight if already there or beyond Felstone.", "at": "Gryth", "skipAfter": 5216},
+        {"id": "flight", "text": "Start the elapsed timer, read the XP bar and rested pool, then fly with Gryth Thurden to Chillwind. Skip the flight if already there or beyond Felstone.", "at": "Gryth", "skipAfter": 5216, "onlyIn": "Ironforge"},
         {"id": "accept-5216", "text": "Take the empty field bottle from MacDonnell if the quest is available.", "at": "MacDonnell", "action": ["accept", 5216]},
         {"id": "complete-5216-1", "text": "Pull Cauldron Lord Bilemaw alone and loot the key.", "at": "Bilemaw", "action": ["complete", 5216, 1]},
         {"id": "turnin-5216", "text": "Use the cauldron with the key and bottle.", "at": "Felstone", "action": ["turnin", 5216]},

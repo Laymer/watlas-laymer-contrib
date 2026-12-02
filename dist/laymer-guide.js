@@ -42,7 +42,7 @@
     }
     const steps = chapter.steps.filter(s => {
       if (s.id === 'flight' && (location !== 'Ironforge' || credited.has(s.skipAfter))) return false;
-      return !credited.has(s.action?.[1]);
+      return s.action?.[0] === 'xp' || !credited.has(s.action?.[1]);
     });
     if (!steps.length) {
       panel.innerHTML = '<h1>Chapter credited</h1><p>Continue at the named rejoin.</p><button class="act" data-next>Continue</button>';
@@ -60,11 +60,13 @@
     const locationOptions = ['Ironforge','Chillwind Camp','At the current objective','Elsewhere'];
     const option = (id,name,selected) => `<option value="${id}" ${selected ? 'selected' : ''}>${name}</option>`;
     const targets = chapters.filter(c => c.id === chapter.next || c.id === chapter.party);
+    const estimate = route.estimates[step.id] || route.estimates[verb] || route.estimates.travel;
     const exit = verb === 'xp' ? 'Record the level from your XP bar when you reach '+id+'.' :
       'Mark Done when finished or already credited. If blocked, save this step and switch camps.';
     panel.innerHTML = `<p class="eyebrow">WAtlas Laymer 52–60 · ${chapter.name}</p><h1>${title}</h1>
       <p>${step.text}</p><p>${at ? at.join(' · ')+' · ' : ''}${step.id}</p>
       <dl><dt>Why here</dt><dd>${band.level === 52 ? 'The first two referrals are complete. The learned flight took 4m 54s. Keep the Ironforge bind.' : band.comparison}</dd>
+      <dt>Elapsed estimate</dt><dd>${verb === 'xp' ? (ctx.toLevel(id)/ctx.pace).toFixed(1)+' h at your mixed pace' : estimate.join('–')+' minutes'}</dd>
       <dt>When to leave</dt><dd>${exit}</dd><dt>Solo fallback</dt><dd>${band.fallback}</dd></dl>
       ${quest ? `<p>${verb} #${id}${objective ? ' · objective '+objective : ''} · ${quest.faction} · minimum level ${quest.level}.
       ${quest.any ? 'Requires one of '+quest.any.join(', ')+'.' : ''} ${quest.all ? 'Requires '+quest.all.join(' and ')+'.' : ''}</p>` : ''}
@@ -80,7 +82,7 @@
       <input name="ids" pattern="[0-9, ]*" value="${(state.credited || []).filter(Number.isSafeInteger).join(' ')}"></label>
       <button class="act">Apply quest log</button></form>
       <section data-budget></section><details><summary>First morning and route evidence</summary>
-      ${[...route.session,route.seed.source,route.seed.locationEvidence,route.seed.gear,...route.research].map(t=>'<p>'+t+'</p>').join('')}
+      ${[...route.session,route.seed.source,route.seed.locationEvidence,route.seed.gear,route.seed.mountEstimate,route.seed.timing,route.seed.professions,route.estimates.note,...route.research].map(t=>'<p>'+t+'</p>').join('')}
       <a href="https://github.com/Questie/QuestieDB">QuestieDB</a> · <a href="https://us.forums.blizzard.com/en/wow/t/player-level-dungeon-xp-adjustment-november-14/2416343/1">Forever dungeon rule</a></details>
       <p><a download href="assets/WAtlasLaymer5260.zip">Download WAtlas Laymer 52–60 (.zip)</a></p>
       <p>Extract WAtlasLaymer5260 into _forever_/Interface/AddOns, restart WoW and enable it with RXPGuides. Use /rxp show → Browse Guides → WAtlas Laymer 52–60. Select the chapter, then Go to step.</p>`;

@@ -10,7 +10,7 @@
       ['earned', 'XP earned while recruiting', 0], ['clock', 'Minutes to logout', 60],
       ['soloRate', 'Local grind XP/hour before rest', Math.round(pace)],
       ['questRate', 'Local quest circuit XP/hour before rest', Math.round(pace)],
-      ['killShare', 'Kill share of quest circuit XP (%)', 50], ['resets', 'Instance entries in the rolling hour', 0]
+      ['killShare', 'Kill share of quest circuit XP (%)', 50], ['resets', 'Entries to this dungeon in the rolling hour', 0]
     ];
     const saved = prefs.budgets?.[band.level] || {};
     const inputs = fields.map(([key,label,initial]) => {
@@ -19,7 +19,7 @@
     }).join('');
     host.innerHTML = `<details><summary>Elapsed time and dungeon decision</summary>
       <p>${band.comparison} ${defaults.note}</p>
-      <p>Illustrative inputs. Enter post-Forever kill XP before rest, and include every minute from your current location. Unknown rest starts at zero.</p>
+      <p>Illustrative inputs. Enter post-hotfix kill XP before rest (the Forever 50% increase is already included), and include every minute from your current location. Unknown rest starts at zero.</p>
       <form class="guide-fields">${inputs}<label><input type="checkbox" name="restricted" ${saved.restricted ? 'checked' : ''}> All planned kills are trivial to a party member over 12 levels above them</label></form>
       <p>For a mixed pack, enter only eligible kills. Keep five minutes for logout.</p></details>
       <output aria-live="polite"></output>`;
@@ -54,8 +54,8 @@
         if (wait < 0 || (isRepeat && wait === 0)) return 'stay solo';
         return 'up to '+wait.toFixed(1)+' idle min';
       };
-      const latest = new Date(Date.UTC(2000,0,1,6,0) - (time+5)*60000).toISOString().slice(11,16);
-      output.textContent = `To level ${band.end}: questing ${hours(v.questRate,v.killShare/100)}, grinding ${hours(v.soloRate,1)}. First clear: ${time} min, ${Math.round(first)} XP, ${verdict(first,false)}. Repeat: ${time} min, ${Math.round(repeat)} XP, ${verdict(repeat,true)}. For a 06:00 logout, start this itinerary by ${latest}. To 60 at your mixed pace: ${(remaining/pace).toFixed(1)} h.`;
+      const latest = new Date(Date.UTC(2000,0,1,6,0) - (time-v.recruit+5)*60000).toISOString().slice(11,16);
+      output.textContent = `To level ${band.end}: questing ${hours(v.questRate,v.killShare/100)}, grinding ${hours(v.soloRate,1)}. First clear: ${time} min, ${Math.round(first)} XP, ${verdict(first,false)}. Repeat: ${time} min, ${Math.round(repeat)} XP, ${verdict(repeat,true)}. First-clear economic idle limit: ${Math.max(0,soloMinutes(first)-time).toFixed(1)} min. Logout idle limit: ${Math.max(0,clock).toFixed(1)} min. For a 06:00 logout, depart by ${latest}. To 60 at your mixed pace: ${(remaining/pace).toFixed(1)} h.`;
     }
     form.oninput = () => update(true);
     form.onsubmit = event => event.preventDefault();
