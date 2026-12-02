@@ -94,6 +94,134 @@
         {"id": "turnin-5220", "text": "Deliver the second sample.", "at": "MacDonnell", "action": ["turnin", 5220]},
         {"id": "felstone-edge", "text": "Pull Slavering Ghouls singly. Switch to Diseased Black Bears southwest if occupied. Repeat until 54.", "at": "Felstone", "action": ["xp", 54]}
       ]
+    },
+    {
+      "id": "writhing",
+      "name": "54 Writhing Haunt",
+      "level": 54,
+      "next": "hunts",
+      "party": "detention",
+      "steps": [
+        {"id": "accept-5222", "text": "Take the empty field bottle from MacDonnell if the quest is available.", "at": "MacDonnell", "action": ["accept", 5222]},
+        {"id": "complete-5222-1", "text": "Pull Cauldron Lord Razarch alone and loot the key.", "at": "Writhing", "action": ["complete", 5222, 1]},
+        {"id": "turnin-5222", "text": "Use the cauldron with the key and bottle.", "at": "Writhing", "action": ["turnin", 5222]},
+        {"id": "accept-5223", "text": "Take the filled sample back to Chillwind.", "at": "Writhing", "action": ["accept", 5223]},
+        {"id": "accept-4984", "text": "Pick up the wolf hunt.", "at": "Mulgris", "action": ["accept", 4984]},
+        {"id": "complete-4984-1", "text": "Hunt Diseased Wolves on the approaches.", "action": ["complete", 4984, 1]},
+        {"id": "turnin-4984", "text": "Return to Mulgris.", "at": "Mulgris", "action": ["turnin", 4984]},
+        {"id": "accept-4985", "text": "Take the grizzly hunt.", "at": "Mulgris", "action": ["accept", 4985]},
+        {"id": "complete-4985-1", "text": "Work Diseased Grizzlies on the open approaches.", "action": ["complete", 4985, 1]},
+        {"id": "turnin-4985", "text": "Return to Mulgris.", "at": "Mulgris", "action": ["turnin", 4985]},
+        {"id": "turnin-5223", "text": "Deliver the third sample.", "at": "MacDonnell", "action": ["turnin", 5223]},
+        {"id": "accept-5225", "text": "Carry the final bottle for the western return.", "at": "MacDonnell", "action": ["accept", 5225]},
+        {"id": "accept-5903", "text": "Collect the termite jar before riding east.", "at": "Dumah", "action": ["accept", 5903]}
+      ]
+    },
+    {
+      "id": "detention",
+      "name": "54 Ready party - Detention Block",
+      "level": 54,
+      "next": "hunts",
+      "steps": [
+        {"id": "accept-4262", "text": "Fly to Morgan’s Vigil with a ready party. Pick up Pyron.", "at": "Jalinda", "action": ["accept", 4262]},
+        {"id": "accept-4286", "text": "Pick up The Good Stuff. Work available outdoor objectives while recruiting.", "at": "Oralius", "action": ["accept", 4286]},
+        {"id": "complete-4262-1", "text": "Descend the central chains to the quarry. Defeat Pyron on the tunnel approach.", "action": ["complete", 4262, 1]},
+        {"id": "gerstahn", "text": "Enter BRD. Defeat Gerstahn and loot the Prison Cell Key. Open only eligible cells. Collect fanny packs along the way."},
+        {"id": "turnin-4241", "text": "Visit Marshal Windsor if carrying his referral.", "action": ["turnin", 4241]},
+        {"id": "turnin-4341", "text": "Visit Kharan if carrying his referral.", "action": ["turnin", 4341]},
+        {"id": "turnin-4262", "text": "Exit the wing and return to Jalinda.", "at": "Jalinda", "action": ["turnin", 4262]},
+        {"id": "turnin-4286", "text": "Turn in only with a full stack. Carry unfinished packs.", "at": "Oralius", "action": ["turnin", 4286]}
+      ]
+    },
+    {
+      "id": "hunts",
+      "name": "54 Tirion hunts",
+      "level": 54,
+      "next": "pamela",
+      "steps": [
+        {"id": "accept-5542", "text": "Take Demon Dogs.", "at": "Tirion", "action": ["accept", 5542]},
+        {"id": "accept-5543", "text": "Take the bat hunt.", "at": "Tirion", "action": ["accept", 5543]},
+        {"id": "accept-5544", "text": "Collect the worm meat assignment.", "at": "Tirion", "action": ["accept", 5544]},
+        {"id": "wolf-approach", "text": "Work wolves and grizzlies near Mulgris or runts, bats and worms near Tirion. Save frenzied hounds for later. Repeat until 56.", "at": "Tirion", "action": ["xp", 56]}
+      ]
+    },
+    {
+      "id": "pamela",
+      "name": "56 Darrowshire and the chapel",
+      "level": 56,
+      "next": "redemption",
+      "steps": [
+        {"id": "accept-5142", "text": "Visit Marlene on a safe Sorrow Hill pass.", "at": "Marlene", "action": ["accept", 5142]},
+        {"id": "turnin-5142", "text": "Find Pamela in Darrowshire.", "at": "Pamela", "action": ["turnin", 5142]},
+        {"id": "accept-5149", "text": "Ask about the missing doll.", "at": "Pamela", "action": ["accept", 5149]},
+        {"id": "complete-5149-1", "text": "Search the ruined houses and combine all three doll pieces.", "action": ["complete", 5149, 1]},
+        {"id": "turnin-5149", "text": "Bring back the assembled doll.", "at": "Pamela", "action": ["turnin", 5149]},
+        {"id": "accept-5241", "text": "Take the message to Uncle Carlin.", "at": "Pamela", "action": ["accept", 5241]},
+        {"id": "turnin-5241", "text": "Ride to Light’s Hope Chapel.", "at": "Carlin", "action": ["turnin", 5241]},
+        {"id": "chapel-flight", "text": "Learn Khaelyn Steelwing’s flight.", "at": "Khaelyn"},
+        {"id": "chapel-bind", "text": "Bind with Jessica for the eastern loops.", "at": "Jessica"},
+        {"id": "accept-5211", "text": "Take Defenders of Darrowshire.", "at": "Carlin", "action": ["accept", 5211]},
+        {"id": "complete-5211-1", "text": "Free spirits from fallen plague defenders wherever they overlap the loop. Use the live tracker for the count.", "action": ["complete", 5211, 1]},
+        {"id": "turnin-5211", "text": "Return to Carlin when the tracker is complete.", "at": "Carlin", "action": ["turnin", 5211]},
+        {"id": "accept-6021", "text": "Take Zaeldarr for the later Undercroft trip.", "at": "Alen", "action": ["accept", 6021]},
+        {"id": "complete-5903-1", "text": "Gather termites from mounds on the western return.", "action": ["complete", 5903, 1]},
+        {"id": "turnin-5903", "text": "Return the full jar on the Chillwind pass.", "at": "Dumah", "action": ["turnin", 5903]},
+        {"id": "complete-5225-1", "text": "Pull Soulwrath when manageable. Recover the final key.", "at": "Gahrron", "action": ["complete", 5225, 1]},
+        {"id": "turnin-5225", "text": "Use the last cauldron.", "at": "Gahrron", "action": ["turnin", 5225]},
+        {"id": "accept-5226", "text": "Take the final filled sample.", "at": "Gahrron", "action": ["accept", 5226]},
+        {"id": "turnin-5226", "text": "Deliver the sample.", "at": "MacDonnell", "action": ["turnin", 5226]},
+        {"id": "accept-5237", "text": "Take the Alliance campaign reward.", "at": "Ashlam", "action": ["accept", 5237]},
+        {"id": "turnin-5237", "text": "Collect the reward from Ashlam.", "at": "Ashlam", "action": ["turnin", 5237]},
+        {"id": "eastern-hunts", "text": "Cycle Tirion’s hounds, bats and carrion worms. Switch species when contested. Repeat until 58.", "at": "Tirion", "action": ["xp", 58]}
+      ]
+    },
+    {
+      "id": "redemption",
+      "name": "58 Redemption and Undercroft",
+      "level": 58,
+      "next": "northpass",
+      "party": "smoke-shop",
+      "steps": [
+        {"id": "complete-5542-1", "text": "Finish the runts.", "action": ["complete", 5542, 1]},
+        {"id": "complete-5542-2", "text": "Finish the plaguehounds.", "action": ["complete", 5542, 2]},
+        {"id": "complete-5542-3", "text": "Finish the frenzied hounds near Northpass.", "at": "Northpass", "action": ["complete", 5542, 3]},
+        {"id": "complete-5543-1", "text": "Finish the plaguebats.", "action": ["complete", 5543, 1]},
+        {"id": "complete-5544-1", "text": "Loot carrion worm meat until the tracker completes.", "action": ["complete", 5544, 1]},
+        {"id": "turnin-5542", "text": "Return to Tirion.", "at": "Tirion", "action": ["turnin", 5542]},
+        {"id": "turnin-5543", "text": "Return to Tirion.", "at": "Tirion", "action": ["turnin", 5543]},
+        {"id": "turnin-5544", "text": "Return to Tirion.", "at": "Tirion", "action": ["turnin", 5544]},
+        {"id": "accept-5742", "text": "Ask Tirion about his past.", "at": "Tirion", "action": ["accept", 5742]},
+        {"id": "complete-5742-1", "text": "Sit and listen to his story.", "at": "Tirion", "action": ["complete", 5742, 1]},
+        {"id": "turnin-5742", "text": "Finish Redemption.", "at": "Tirion", "action": ["turnin", 5742]},
+        {"id": "accept-5781", "text": "Take the hammer recovery if the party or local conditions allow.", "at": "Tirion", "action": ["accept", 5781]},
+        {"id": "complete-6021-1", "text": "Find Zaeldarr beneath the Undercroft.", "at": "Undercroft", "action": ["complete", 6021, 1]},
+        {"id": "complete-5781-1", "text": "Inspect the grave for Taelan’s hammer. Leave if the ambush is unsafe.", "action": ["complete", 5781, 1]},
+        {"id": "turnin-5781", "text": "Return the hammer.", "at": "Tirion", "action": ["turnin", 5781]},
+        {"id": "turnin-6021", "text": "Return Zaeldarr’s head to Caretaker Alen.", "at": "Alen", "action": ["turnin", 6021]}
+      ]
+    },
+    {
+      "id": "smoke-shop",
+      "name": "58 Ready party - smoke shop",
+      "level": 58,
+      "next": "northpass",
+      "steps": [
+        {"id": "accept-5214", "text": "Collect the available Stratholme assignment.", "at": "Smokey", "action": ["accept", 5214]},
+        {"id": "accept-5212", "text": "Collect the available Stratholme assignment.", "at": "Betina", "action": ["accept", 5212]},
+        {"id": "accept-5243", "text": "Collect the available Stratholme assignment.", "at": "Leonid", "action": ["accept", 5243]},
+        {"id": "complete-5214-1", "text": "Enter the main gate. Reach Ezra Grimm’s smoke shop, open the box and recover the tobacco. Collect flesh and holy water along the way.", "action": ["complete", 5214, 1]},
+        {"id": "turnin-5214", "text": "Leave at the smoke shop. Deliver only completed objectives at the chapel.", "at": "Smokey", "action": ["turnin", 5214]},
+        {"id": "turnin-5212", "text": "Leave at the smoke shop. Deliver only completed objectives at the chapel.", "at": "Betina", "action": ["turnin", 5212]},
+        {"id": "turnin-5243", "text": "Leave at the smoke shop. Deliver only completed objectives at the chapel.", "at": "Leonid", "action": ["turnin", 5243]}
+      ]
+    },
+    {
+      "id": "northpass",
+      "name": "58 Northpass rejoin",
+      "level": 58,
+      "steps": [
+        {"id": "northpass-loop", "text": "Circle Carrion Devourers and Frenzied Plaguehounds. Switch to Diseased Flayers around 57,32. Stop immediately at level 60.", "at": "Northpass", "action": ["xp", 60]}
+      ]
     }
   ]
 }
