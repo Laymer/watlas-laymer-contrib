@@ -168,15 +168,15 @@
     if(s.runs.some(existing=>existing.startAt<r.endAt && existing.endAt>r.startAt)||(s.active && s.active.startAt<r.endAt))
       throw new Error('That time overlaps another session. Check your log and any running timer.');
   }
-  function edit() {
+  function edit(pointOverride) {
     const state = read();
-    modal('Update character progress', formShell(tip('Copy your current level and XP from the in-game experience bar.')+snapshotFields('now','Current progress',state.profile,true)+'<div class="tk-row">'+wallet('wallet','Current wallet',state.profile.copper)+weapon(state.profile.weapon)+'</div>'+tip('Gold uses four decimals. For example, 12g 34s 56c is 12.3456.'),'Save progress'));
+    modal('Update character progress', formShell(tip('Copy your current level and XP from the in-game experience bar.')+snapshotFields('now','Current progress',pointOverride?.level ? pointOverride : state.profile,true)+'<div class="tk-row">'+wallet('wallet','Current wallet',state.profile.copper)+weapon(state.profile.weapon)+'</div>'+tip('Gold uses four decimals. For example, 12g 34s 56c is 12.3456.'),'Save progress'));
     bindForm(async form => {
       const point = getPoint(form,'now',true);
       await change(s => { s.profile = {...point,...loadout(form,'wallet')}; s.profileAt=Date.now(); });
     });
   }
-  function start() {
+  function start(pointOverride, routeOverride) {
     const state = read();
     if (state.active) return activeDialog();
     if (state.profile.level >= 60) {
@@ -184,7 +184,7 @@
       return;
     }
     const text = tip('Start the clock before you travel or look for a group. If you leave opening XP blank, you can enter the session XP from your addon when you finish.');
-    modal('Start a session', formShell(text+contextFields()+snapshotFields('start','Starting progress',state.profile,true)+'<details class="tk-optional-fields"><summary>Opening wallet &amp; weapon <span>optional</span></summary><div class="tk-extra-grid">'+wallet('openingGold','Opening wallet',state.profile.copper)+weapon(state.profile.weapon)+'</div></details>', 'Start timer'));
+    modal('Start a session', formShell(text+contextFields(routeOverride)+snapshotFields('start','Starting progress',pointOverride?.level ? pointOverride : state.profile,true)+'<details class="tk-optional-fields"><summary>Opening wallet &amp; weapon <span>optional</span></summary><div class="tk-extra-grid">'+wallet('openingGold','Opening wallet',state.profile.copper)+weapon(state.profile.weapon)+'</div></details>', 'Start timer'));
     bindForm(async form => {
       const point = getPoint(form,'start',true);
       if (point.level === 60) throw new Error('Choose a starting level below 60.');

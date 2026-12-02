@@ -95,3 +95,10 @@
 .route-art-chart { background-color:#e3deca; background-size:190px; isolation:isolate; overflow:hidden; }
 .route-art-chart::before { content:""; position:absolute; inset:0; z-index:-1; background:repeating-linear-gradient(0deg,transparent 0 21px,#65746218 21px 22px),repeating-linear-gradient(90deg,transparent 0 21px,#65746218 21px 22px),linear-gradient(115deg,#738b7126,#f2e8c955); }
 .route-insignia { position:absolute; left:calc(50% - 29px); top:calc(50% - 29px); width:58px; height:58px; display:grid; place-items:center; color:#586a57; border:1px solid #69745b70; border-radius:50%; outline:1px solid #69745b45; outline-offset:4px; background:#e9e5cdbe; }
+
+.laymer-guide { overflow-wrap: anywhere; }
+.laymer-guide details, .laymer-guide output { display: block; margin-block: 1rem; }
+.laymer-guide summary { cursor: pointer; font-weight: 600; }
+.guide-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .75rem; margin-block: 1rem; }
+.guide-fields label { display: grid; align-content: end; gap: .3rem; min-width: 0; }
+.guide-fields select, .guide-fields input { min-width: 0; max-width: 100%; font: inherit; }

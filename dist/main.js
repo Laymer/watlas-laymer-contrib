@@ -106,6 +106,7 @@ function render(scroll=false){
  if(p==='checkpoint')Checkpoint.render($('#view'),read,save);
  else if(p==='daily-prompt')DailyPrompt.render($('#view'),today,refreshDate);
  else if(p==='overview')dashboard();
+ else if(location.hash==='#routes/laymer-52-60')LaymerGuide.render($('#view'),read,save);
  else if(p==='routes')Routes.render($('#view'));
  else if(p==='grinding')Grinding.render($('#view'));
  else if(p==='journal')Tracker.render($('#view'));
