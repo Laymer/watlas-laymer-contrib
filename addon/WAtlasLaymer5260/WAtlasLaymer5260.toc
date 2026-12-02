@@ -1,0 +1,6 @@
+## Interface: 16001
+## Title: WAtlas Laymer 52–60
+## Notes: Plaguelands solo circuits and ready-party detours for Laymer.
+## Dependencies: RXPGuides
+## Version: 1.0.0
+Guides.lua
